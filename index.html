@@ -16,20 +16,20 @@
     <div class="login-card"><img class="login-logo-image" src="" alt="Domingos & Morgado" /><h1>Bem-vindo</h1><p>Entre na Gestão Comercial</p><form id="login-form"><label>E-mail<input type="email" name="email" required /></label><label>Palavra-passe<input type="password" name="password" required /></label><button type="submit" class="primary" onclick="document.querySelector('#login-message').textContent='A processar...'">Entrar</button><button type="button" id="forgot-password" class="link-button">Esqueci-me da palavra-passe</button><div id="login-message"></div></form></div>
   </section>
   <header class="topbar" id="app-header" style="display:none">
-    <div class="brand"><img class="brand-logo" style="width:48px;height:48px;object-fit:contain;border-radius:10px" src="" alt="Domingos & Morgado" /><div><strong>Domingos & Morgado</strong></div></div>
+    <div class="brand"><img class="brand-logo" style="width:48px;height:48px;object-fit:contain;border-radius:10px" src="" alt="Domingos & Morgado" /><div><strong>Domingos & Morgado</strong><small>Gestão de encomendas</small></div></div>
     <div class="user-badge">PM <span>Administrador</span></div>
   </header>
   <div class="layout" id="app-layout" style="display:none">
     <aside class="sidebar">
-      <button class="nav active" data-view="dashboard">⌂ <span>Dashboard</span></button>
-      <button class="nav" data-view="clients">♙ <span>Clientes</span></button>
-      <button class="nav" data-view="new-client">＋ <span>Nova ficha de cliente</span></button>
-      <button class="nav" data-view="articles">▦ <span>Artigos</span></button>
-      <button class="nav" data-view="orders">▤ <span>Encomendas</span></button>
-      <button class="nav" data-view="new-order">＋ <span>Nova encomenda</span></button>
-      <button class="nav" data-view="history">▤ <span>Histórico</span></button>
-      <button class="nav" data-view="users">⚙ <span>Administração</span></button>
-      <div class="sidebar-foot">Fase 1 · Clientes</div>
+      <button class="nav active" data-view="dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg> <span>Dashboard</span></button>
+      <button class="nav" data-view="clients"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V18Q3 13 9 13T15 18V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 4Q22 7 16 11M17 14Q22 15 21 20"/></svg> <span>Clientes</span></button>
+      <button class="nav" data-view="new-client"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg> <span>Nova ficha de cliente</span></button>
+      <button class="nav" data-view="articles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7 12 2 21 7 12 12 3 7V17L12 22 21 17V7M12 12V22"/></svg> <span>Artigos</span></button>
+      <button class="nav" data-view="orders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13"/></svg> <span>Encomendas</span></button>
+      <button class="nav" data-view="new-order"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg> <span>Nova encomenda</span></button>
+      <button class="nav" data-view="history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10A9 9 0 1 1 6 18M3 4V10H9M12 7V12L16 14"/></svg> <span>Histórico</span></button>
+      <button class="nav" data-view="users"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21M7 3V7M17 10V14M10 17V21"/></svg> <span>Administração</span></button>
+      <div class="sidebar-foot">Domingos &amp; Morgado</div>
     </aside>
     <main id="app"></main>
   </div>
@@ -49,5 +49,67 @@
   <link rel="stylesheet" href="clients.css?v=20261026-1" />
   <link rel="stylesheet" href="mobile.css?v=20261022-2" />
   <script src="mobile.js?v=20261022-2"></script>
+<style id="dm-order-visual" media="screen">
+:root{--ink:#112f4d;--blue:#135785;--cyan:#127974;--bg:#f2f6fa;--line:#dae4ee;--muted:#516883;--shadow:0 4px 16px #16375608;--yellow:#ffcc32}
+body{font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font-family:inherit}
+:focus-visible{outline:3px solid #e6a911;outline-offset:3px}
+#login-screen{background:radial-gradient(ellipse at 86% 9%,#146578,transparent 58%),linear-gradient(145deg,#081a30,#133759);padding:clamp(12px,4vw,36px)}
+.login-card{position:relative;max-width:415px;border:0;border-top:5px solid var(--yellow);padding:clamp(22px,4vw,39px);border-radius:24px;box-shadow:0 22px 60px #03122544}
+.login-card h1{letter-spacing:-.9px;font-size:28px;color:var(--ink);margin:22px 0 4px}
+.login-card p{color:var(--muted);margin:0 0 16px}
+.login-logo-image{width:180px;max-height:76px}
+#login-form{gap:14px}
+#login-form input,#app :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){background:#fbfdff;border:1px solid #cbd9e7;border-radius:10px;padding:10px 12px;color:var(--ink);min-height:40px}
+#app :is(input,textarea,select):focus,#login-form input:focus{border-color:#146e96;box-shadow:0 0 0 3px #147da91c;outline:none}
+#app-header{min-height:70px;height:auto;padding:10px 2vw;border-bottom:1px solid #dfe7ef;gap:12px}
+#app-header .brand-logo{width:96px!important;height:42px!important;object-fit:contain!important}
+.brand>div{border-left:1px solid var(--line);padding-left:14px}
+.brand small{display:block;color:#56718a;margin-top:3px;font-size:12px}
+.user-badge:before{content:'';width:9px;height:9px;background:#128162;box-shadow:0 0 0 4px #e2f5ee}
+.user-badge button,.secondary,.mobile-menu-button,.mobile-tools button{border:1px solid #cbdbea;background:#f4f8fc;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}
+.primary,#login-form .primary{color:white;background:linear-gradient(115deg,#124875,#106a7d);border-radius:10px;padding:12px 17px;border:none;box-shadow:0 3px 8px #12487518}
+.primary:hover,.secondary:hover{filter:brightness(.95)}
+.sidebar{background:linear-gradient(170deg,#0c213a,#11344f);padding:22px 12px;gap:5px;flex-shrink:0}
+.sidebar .nav{color:#d8e6f4;border-radius:11px;font-size:14px;min-height:44px;padding:11px 12px;font-weight:550;line-height:1.35}
+.nav svg{width:19px;height:19px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.nav.active,.nav:hover{background:#ffffff15;color:white;box-shadow:inset 3px 0 var(--yellow)}
+.sidebar .nav[data-view=new-order]{background:var(--yellow);color:#112c46;font-weight:700}
+.sidebar-foot{border-top:1px solid #ffffff24;color:#c1d3e6;padding:14px 10px}
+#app{min-width:0;flex:1}
+#app .page{max-width:1550px;margin:auto;padding:clamp(20px,2.7vw,42px)}
+#app .page.narrow{max-width:1050px}
+.page h1{letter-spacing:-.9px;font-size:clamp(23px,2.5vw,32px);line-height:1.17}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;letter-spacing:1.6px}
+.eyebrow:before{content:'';width:17px;height:4px;border-radius:2px;background:var(--yellow)}
+.page-head,.order-page-head{gap:12px;flex-wrap:wrap;margin-bottom:19px}
+#app .stats{gap:13px;margin:23px 0}
+.stat,.panel{border-radius:16px;box-shadow:var(--shadow)}
+.stat{border-top:3px solid #176694;padding:20px;min-width:0}
+.stat:nth-child(2){border-top-color:#078675}.stat:nth-child(3){border-top-color:#ebb023}
+.stat strong{letter-spacing:-1px;margin:7px 0;font-size:clamp(23px,2.5vw,34px)}
+.stat span{font-size:13px;font-weight:650}
+.welcome{background:linear-gradient(105deg,#fff,#e3f0f8);padding:clamp(16px,2.4vw,34px);gap:14px}
+.welcome-icon{background:var(--ink);color:var(--yellow);transform:none;flex-shrink:0}
+#app .toolbar{padding:14px;border:1px solid var(--line);background:#fff;border-radius:14px;gap:10px;flex-wrap:wrap}
+#app .toolbar>*{max-width:100%}
+#app .form{padding:clamp(16px,2vw,28px)}
+.form-grid{gap:15px}
+#app .form label{font-size:13px;font-weight:600;gap:7px}
+#app :is(.form h2,.form h3,.section-title){border-left:4px solid var(--yellow);padding-left:11px;color:var(--ink);font-weight:680;letter-spacing:-.3px}
+#app .table-wrap{border:1px solid var(--line);border-radius:14px;overflow:auto;max-width:100%;background:white}
+#app .table-wrap :is(th,td){padding:12px;border-bottom:1px solid #e4ecf3;line-height:1.4}
+#app .table-wrap th{color:#355776;background:#edf3f9;font-size:11px;letter-spacing:.55px;text-transform:uppercase}
+#app .table-wrap tbody tr:hover{background:#f1f8fb}
+#app .totals{background:#e8f4f3;color:#0c4e50;padding:15px 19px;border-radius:13px;border-left:4px solid #13837d;font-size:15px;gap:12px;flex-wrap:wrap}
+#app .lookup-card{border:1px solid var(--line);border-radius:12px}
+#app .lookup-card:hover{border-color:#38819b;background:#f3fafd}
+#app .signature-card{background:#f6f9fc;padding:14px;border-radius:14px}
+#app .form-actions{gap:10px;margin-top:22px}
+@media(min-width:761px){.sidebar{width:234px}.layout{min-height:calc(100dvh - 70px)}.sidebar .nav[hidden]{display:none!important}.nav svg{flex-shrink:0}}
+@media(max-width:980px) and (min-width:761px){.sidebar{width:195px}.sidebar .nav{font-size:13px}.user-badge{flex-wrap:wrap}.brand strong{font-size:14px}#app .signature-grid{grid-template-columns:1fr}}
+@media(max-width:760px){#app-header{padding:11px 14px}#app .page{padding:20px 13px}.brand>div{padding-left:10px}#app-header .brand-logo{width:78px!important}#app .stats{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:9px}.stat{padding:13px;overflow-wrap:anywhere}.sidebar .nav{padding:10px 8px;font-size:13px}.sidebar{padding:12px}.user-badge{justify-content:space-between;width:100%}.user-badge span{margin-left:auto}#app .toolbar{padding:11px}#app .table-wrap :is(th,td){padding:10px}#app .welcome-icon{display:none}#app .signature-grid{grid-template-columns:minmax(0,1fr)}#app .order-page-head{align-items:flex-start}#app .page h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.nav,.primary,.secondary{transition:none}}
+</style>
 </body>
 </html>
